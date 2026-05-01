@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+      content="HDTTT Bookstore - Website giới thiệu và bán sách trực tuyến">
+    <title>HDTTT Bookstore - Tiêu đề trang</title>
+
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center fw-bold"
+            href="index.html">
+            <img src="../img/logo.png" alt="Logo HDTTT Bookstore"
+              class="logo me-2">
+            <span>HDTTT Bookstore</span>
+          </a>
+
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="index.html">Trang
+                  chủ</a></li>
+              <li class="nav-item"><a class="nav-link"
+                  href="products.html">Sách</a></li>
+              <li class="nav-item"><a class="nav-link" href="news.html">Tin
+                  tức</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">Giới
+                  thiệu</a></li>
+              <li class="nav-item"><a class="nav-link"
+                  href="sitemap.html">Sitemap</a></li>
+              <li class="nav-item ms-lg-2">
+                <a class="nav-link position-relative" href="cart.html"
+                  aria-label="Giỏ hàng">
+                  Giỏ hàng
+                  <span class="badge badge-cart rounded-pill ms-1"
+                    id="cart-count">0</span>
+                </a>
+              </li>
+              <li class="nav-item ms-lg-3"><a
+                  class="btn btn-outline-light btn-sm px-3"
+                  href="login.html">Đăng nhập</a></li>
+              <li class="nav-item ms-lg-2"><a
+                  class="btn btn-light btn-sm px-3 text-primary-custom"
+                  href="register.html">Đăng ký</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+
+      <main class="container my-5 pt-5">
+  <h1 class="mb-4 text-center">Tin tức</h1>
+  <p class="text-muted text-center mb-4">Cập nhật những tin tức mới nhất về sách và sự kiện tại HDTTT Bookstore.</p>
+
+  <div class="row g-4" id="news-list">
+    <div class="container mt-5" id="book-section" style="display:none;">
+      <h2 class="text-center mb-4">Danh sách sách</h2>
+      <div class="row g-4" id="book-list"></div>
+    </div>
+
+    <!-- Tin 1 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <img src="../img/news_img/news_4.jpg" class="card-img-top" alt="Tin tức 1">
+        <div class="card-body">
+          <h5 class="card-title">Sách mới tháng 5</h5>
+          <p class=" text-muted mb-4">Nhiều đầu sách mới hấp dẫn vừa được cập nhật tại HDTTT Bookstore.</p>
+          <a href="#" class="btn btn-primary btn-sm" onclick="showBooks(1)">Xem chi tiết</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tin 2 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <img src="../img/news_img/news_5.jpg" class="card-img-top" alt="Tin tức 2">
+        <div class="card-body">
+          <h5 class="card-title">Tuyển tập sách hay</h5>
+          <p class=" text-muted card-text">Khám phá những cuốn sách hay nhất được tuyển chọn bởi HDTTT Bookstore.</p>
+          <a href="#" class="btn btn-primary btn-sm" onclick="showBooks(2)">Xem chi tiết</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tin 3 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <img src="../img/news_img/news_6.jpg" class="card-img-top" alt="Tin tức 3">
+        <div class="card-body">
+          <h5 class="card-title">Top sách bán chạy</h5>
+          <p class="card-text text-muted">Danh sách những cuốn sách được mua nhiều nhất tuần.</p>
+          <a href="#" class="btn btn-primary btn-sm" onclick="showBooks(3)">Xem chi tiết</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="modal fade" id="bookModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header custom-header">
+        <h5 class="modal-title" id="modal-title"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-muted small mb-3" id="modal-desc"></p>
+        <div class="row g-3" id="modal-book-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</main>
+    
+
+    <footer class="pt-5 pb-3">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h2 class="h5 fw-bold">HDTTT Bookstore</h2>
+            <p class="small mb-0">Website giới thiệu và bán sách trực tuyến
+              phục vụ bài tập lớn môn Hệ Thống Công Nghệ Web.</p>
+          </div>
+          <div class="col-md-2">
+            <h3 class="h6">Liên kết</h3>
+            <ul class="list-unstyled small footer-links">
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="products.html">Sách</a></li>
+              <li><a href="cart.html">Giỏ hàng</a></li>
+              <li><a href="orders.html">Đơn hàng</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h3 class="h6">Hỗ trợ</h3>
+            <ul class="list-unstyled small footer-links">
+              <li><a href="login.html">Đăng nhập</a></li>
+              <li><a href="register.html">Đăng ký</a></li>
+              <li><a href="checkout.html">Thanh toán</a></li>
+              <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h3 class="h6">Liên hệ</h3>
+            <p class="small mb-1">Email: hdtttbookstore@example.com</p>
+            <p class="small mb-1">Điện thoại: 0123 456 789</p>
+            <p class="small mb-0">TP. Hồ Chí Minh</p>
+          </div>
+        </div>
+        <hr class="border-light opacity-25 my-4">
+        <p class="text-center small mb-0">&copy; 2026 HDTTT Bookstore.
+          Nhóm 2 - Hệ Thống Công Nghệ Web.</p>
+      </div>
+    </footer>
+
+    <script src="../js/jquery-4.0.0.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    
+
+  </body>
+</html>
